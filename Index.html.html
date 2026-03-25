@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Gup Shup — کیفے گَپ شَپ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chai: #8B4513;
+    --chai-light: #C8702A;
+    --chai-dark: #4A1E0A;
+    --cream: #F5EDD8;
+    --cream-dark: #E8D9B8;
+    --steam: #FFF9F0;
+    --gold: #D4A843;
+    --green: #2D5016;
+    --text: #1A0F00;
+    --text-soft: #5A3A1A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--chai-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 80%, rgba(200,112,42,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 20% 20%, rgba(212,168,67,0.15) 0%, transparent 60%);
+  }
+
+  /* Steam animation */
+  .steam-wrap {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 220px;
+    pointer-events: none;
+  }
+  .steam {
+    position: absolute;
+    bottom: 0;
+    width: 3px;
+    border-radius: 50%;
+    background: rgba(255,249,240,0.18);
+    animation: rise 5s ease-in infinite;
+    filter: blur(4px);
+  }
+  .steam:nth-child(1) { left: 15%; height: 140px; animation-delay: 0s; }
+  .steam:nth-child(2) { left: 30%; height: 180px; animation-delay: 1.2s; width: 5px; }
+  .steam:nth-child(3) { left: 50%; height: 120px; animation-delay: 0.6s; }
+  .steam:nth-child(4) { left: 65%; height: 160px; animation-delay: 2s; width: 4px; }
+  .steam:nth-child(5) { left: 80%; height: 100px; animation-delay: 1.5s; }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) scaleX(1); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(-200px) scaleX(3); opacity: 0; }
+  }
+
+  /* Decorative pattern */
+  .pattern-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,67,0.15);
+  }
+  .ring-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .ring-2 { width: 800px; height: 800px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .ring-3 { width: 1050px; height: 1050px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .urdu-title {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    color: var(--gold);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+
+  .english-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    color: var(--cream);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    animation: fadeUp 1.2s 0.4s ease both;
+  }
+
+  .english-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .tagline {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: rgba(245,237,216,0.6);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 300;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1.2s 0.8s ease both;
+  }
+
+  .btn {
+    padding: 0.85rem 2.2rem;
+    border-radius: 2px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--chai-dark);
+    border: 2px solid var(--gold);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(245,237,216,0.4);
+  }
+  .btn-outline:hover {
+    border-color: var(--cream);
+    background: rgba(245,237,216,0.1);
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 2;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(74,30,10,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(245,237,216,0.8);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── INFO BAR ── */
+  .info-bar {
+    background: var(--green);
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    padding: 1.2rem 2rem;
+    flex-wrap: wrap;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--cream);
+    font-size: 0.85rem;
+  }
+
+  .info-item .icon { font-size: 1rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--chai-light);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .chai-cup {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1;
+    background: var(--chai-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(139,69,19,0.3);
+  }
+
+  .chai-cup::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(212,168,67,0.2), transparent 60%);
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    background: var(--gold);
+    color: var(--chai-dark);
+    padding: 1.2rem;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    box-shadow: 0 10px 30px rgba(212,168,67,0.4);
+  }
+
+  .about-badge strong { font-size: 1.6rem; display: block; }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--chai-dark);
+    color: var(--cream);
+  }
+
+  .menu-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .menu-section .section-label { color: var(--gold); }
+  .menu-section .section-title { color: var(--cream); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .menu-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.3s;
+  }
+
+  .menu-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+  .menu-card:hover::before { height: 100%; }
+
+  .menu-card-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+
+  .menu-card p {
+    font-size: 0.88rem;
+    color: rgba(245,237,216,0.6);
+    line-height: 1.6;
+  }
+
+  .menu-card .price {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── VIBE ── */
+  .vibe-section {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .vibe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--cream-dark);
+    margin-top: 3rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .vibe-card {
+    background: var(--cream);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .vibe-card:hover { background: var(--cream-dark); }
+
+  .vibe-icon { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+
+  .vibe-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--chai-dark);
+  }
+
+  .vibe-card p {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section {
+    background: var(--chai);
+    color: var(--cream);
+    padding: 6rem 2rem;
+  }
+
+  .reviews-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .reviews-section .section-label { color: rgba(245,237,216,0.6); }
+  .reviews-section .section-title { color: var(--cream); }
+
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stars { color: var(--gold); font-size: 1.5rem; letter-spacing: 0.1em; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+    padding: 1.8rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .review-card .reviewer {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--gold);
+  }
+
+  .review-card .time {
+    font-size: 0.75rem;
+    color: rgba(245,237,216,0.5);
+    margin-bottom: 1rem;
+  }
+
+  .review-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(245,237,216,0.85);
+  }
+
+  /* ── FIND US ── */
+  .find-us {
+    background: var(--cream-dark);
+    padding: 6rem 2rem;
+  }
+
+  .find-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .hour-item {
+    padding: 0.8rem 1rem;
+    background: var(--cream);
+    border-radius: 2px;
+    font-size: 0.85rem;
+  }
+
+  .hour-item strong { display: block; color: var(--chai-dark); margin-bottom: 0.2rem; }
+  .hour-item span { color: var(--text-soft); }
+
+  .address-box {
+    background: var(--chai-dark);
+    color: var(--cream);
+    padding: 2.5rem;
+    border-radius: 4px;
+    margin-top: 2rem;
+  }
+
+  .address-box p { font-size: 0.95rem; line-height: 1.8; color: rgba(245,237,216,0.85); }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .contact-link:hover { text-decoration: underline; }
+
+  .map-placeholder {
+    background: var(--chai-dark);
+    height: 360px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-size: 3.5rem;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(212,168,67,0.15), transparent 70%);
+  }
+
+  .map-placeholder p {
+    font-size: 0.9rem;
+    color: rgba(245,237,216,0.6);
+    text-align: center;
+    z-index: 1;
+  }
+
+  .map-placeholder span { z-index: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F0800;
+    color: rgba(245,237,216,0.5);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.82rem;
+  }
+
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  footer .urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.1rem;
+    color: rgba(212,168,67,0.6);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  footer .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about, .find-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .vibe-grid { grid-template-columns: 1fr; }
+    .info-bar { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">☕ Gup Shup</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibe">Vibe</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#find">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="pattern-ring ring-1"></div>
+  <div class="pattern-ring ring-2"></div>
+  <div class="pattern-ring ring-3"></div>
+
+  <div class="hero-content">
+    <div class="urdu-title">کیفے گَپ شَپ</div>
+    <div class="english-title">Café <span>Gup Shup</span></div>
+    <div class="tagline">Chai House · Phase II Extension · Karachi</div>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-primary">See Our Menu</a>
+      <a href="#find" class="btn btn-outline">Visit Us</a>
+    </div>
+  </div>
+
+  <div class="steam-wrap">
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+  </div>
+
+  <div class="hero-badge">↓ Scroll</div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item"><span class="icon">⏰</span> Open till 2 AM · Reopens 4 PM</div>
+  <div class="info-item"><span class="icon">🛵</span> Dine-in · Drive-through · Delivery</div>
+  <div class="info-item"><span class="icon">💰</span> Rs 1 – 1,000 per person</div>
+  <div class="info-item"><span class="icon">⭐</span> 4.1 Rating · 314 Reviews</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 7rem 2rem;">
+  <div class="about">
+    <div class="about-visual">
+      <div class="chai-cup">☕</div>
+      <div class="about-badge"><strong>4.1</strong>★<br>314 Reviews</div>
+    </div>
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Where Every Sip Starts a Story</h2>
+      <p style="font-size:1.05rem; line-height:1.8; color:var(--text-soft); margin-bottom:1.5rem;">
+        Café Gup Shup is Karachi's favourite Chai House — a place where friends gather, stories are shared, and the aroma of freshly brewed tea fills the air all night long.
+      </p>
+      <p style="font-size:0.95rem; line-height:1.8; color:var(--text-soft); margin-bottom:2rem;">
+        From crispy parathas to rich chai, our kitchen is open from the golden hour of dusk until the quiet calm of 2 AM. Whether it's a family evening or a late-night craving, Gup Shup welcomes you.
+      </p>
+      <a href="#menu" class="btn btn-primary" style="display:inline-block;">Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="section-label">What We Serve</div>
+    <h2 class="section-title">Our Menu Highlights</h2>
+    <p style="color:rgba(245,237,216,0.6); max-width:500px; line-height:1.7; font-size:0.95rem;">
+      Simple. Fresh. Delicious. Everything on our menu is crafted with care and served with warmth.
+    </p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍵</span>
+        <h3>Doodh Patti Chai</h3>
+        <p>Our signature milk tea — slow-brewed to perfection with the finest tea leaves. The drink that started it all.</p>
+        <div class="price">Rs 80 – 120</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌯</span>
+        <h3>Chicken Paratha Roll</h3>
+        <p>Tender spiced chicken wrapped in a crispy, golden paratha. One bite and you'll understand the hype.</p>
+        <div class="price">Rs 280 – 350</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍔</span>
+        <h3>Zinger Burger</h3>
+        <p>Crunchy, juicy, and seasoned just right. Our Zinger is a crowd favourite for a reason.</p>
+        <div class="price">Rs 350 – 450</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🔥</span>
+        <h3>Chest Tikka Paratha</h3>
+        <p>Smoky, chargrilled chicken tikka folded into a warm paratha. A match made in Karachi.</p>
+        <div class="price">Rs 380 – 480</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🥛</span>
+        <h3>Tea Milk</h3>
+        <p>Light, creamy, and refreshing — our tea milk is the perfect companion for late-night cravings.</p>
+        <div class="price">Rs 60 – 100</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🧁</span>
+        <h3>Daily Specials</h3>
+        <p>Ask our team about today's kitchen specials — fresh, seasonal, and always worth trying.</p>
+        <div class="price">Prices vary</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIBE -->
+<section id="vibe" style="padding: 7rem 2rem;">
+  <div class="vibe-section">
+    <div class="section-label">The Experience</div>
+    <h2 class="section-title">More Than Just Chai</h2>
+    <div class="vibe-grid">
+      <div class="vibe-card">
+        <span class="vibe-icon">🌙</span>
+        <h3>Open Late</h3>
+        <p>We're here when everyone else is closed. Pull up a chair until 2 AM — the kitchen stays warm for you.</p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-icon">👨‍👩‍👧</span>
+        <h3>Family Friendly</h3>
+        <p>A dedicated family seating area so you can enjoy your evening in comfort and privacy.</p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-icon">🛵</span>
+        <h3>Drive-Through & Delivery</h3>
+        <p>Can't stay? No problem. Grab your chai on the go or have it delivered right to your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-inner">
+    <div class="section-label">What People Say</div>
+    <h2 class="section-title">Guest Reviews</h2>
+    <div style="display:flex; align-items:flex-end; gap:1.5rem; margin-top:1rem; flex-wrap:wrap;">
+      <div class="rating-big">4.1</div>
+      <div>
+        <div class="stars">★★★★☆</div>
+        <div style="color:rgba(245,237,216,0.6); font-size:0.85rem; margin-top:0.3rem;">Based on 314 reviews on Google Maps</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="reviewer">Waqar Ali</div>
+        <div class="time">4 months ago</div>
+        <p>"Very disappointed with the service. The service was very late. We ordered one Zinger burger and one chest tikka paratha. They gave the burger in 2 minutes as if it was already prepared beforehand."</p>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">Shafi · Local Guide</div>
+        <div class="time">5 months ago</div>
+        <p>"Disappointed with my visit. The café has a nice ambiance, but the food quality was poor and didn't taste fresh. Service was slow, and overall, it wasn't worth the price."</p>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">Abdul Samad · Local Guide</div>
+        <div class="time">4 months ago</div>
+        <p>"Management should consider securing the door for families. There are many people in the way of the family area. If management separates this area, more families could visit comfortably."</p>
+      </div>
+    </div>
+    <p style="margin-top:2.5rem; color:rgba(245,237,216,0.5); font-size:0.85rem; font-style:italic;">
+      We hear your feedback and are always working to improve. Thank you for visiting Café Gup Shup.
+    </p>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="find-us" id="find">
+  <div class="find-inner">
+    <div>
+      <div class="section-label">Come Visit</div>
+      <h2 class="section-title">Find Us in Karachi</h2>
+
+      <div class="address-box">
+        <p>📍 C-139, near Al-Khidmat Hospital,<br>Phase-II Extension,<br>Karachi 75010, Pakistan</p>
+        <a href="tel:+923339260403" class="contact-link">📞 +92 333 926 0403</a>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="section-label">Opening Hours</div>
+        <div class="hours-grid">
+          <div class="hour-item"><strong>Mon – Fri</strong><span>4 PM – 2 AM</span></div>
+          <div class="hour-item"><strong>Saturday</strong><span>4 PM – 2 AM</span></div>
+          <div class="hour-item"><strong>Sunday</strong><span>4 PM – 2 AM</span></div>
+          <div class="hour-item"><strong>Delivery</strong><span>No-contact available</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder">
+      <span>🗺️</span>
+      <p>Phase-II Extension<br>Near Al-Khidmat Hospital<br>Karachi, Pakistan</p>
+      <a href="https://maps.google.com/?q=Cafe+Gup+Shup+Karachi" target="_blank" class="btn btn-primary" style="margin-top:1.5rem; font-size:0.75rem;">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Café Gup Shup</div>
+  <span class="urdu">کیفے گَپ شَپ — چائے ہاؤس</span>
+  <p>C-139, near Al-Khidmat Hospital, Phase-II Extension, Karachi 75010</p>
+  <p style="margin-top:0.5rem;">📞 +92 333 926 0403 &nbsp;·&nbsp; Open 4 PM – 2 AM</p>
+  <p style="margin-top:2rem; opacity:0.35; font-size:0.75rem;">© 2025 Café Gup Shup. All rights reserved.</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.menu-card, .vibe-card, .review-card, .about-badge').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
